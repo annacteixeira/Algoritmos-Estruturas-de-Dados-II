@@ -1,5 +1,5 @@
 
-# Algoritmos e Estruturas de Dados 1 👩‍💻
+# Algoritmos e Estruturas de Dados 2 👩‍💻
 
 <p align="center"><img alt="logo-puc-minas" src="https://github.com/joaopauloaramuni/joaopauloaramuni/blob/main/img/engsoft.png?raw=true" width=500/></p>
 

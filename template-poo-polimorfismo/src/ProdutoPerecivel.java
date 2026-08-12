@@ -6,12 +6,20 @@ public class ProdutoPerecivel extends Produto {
 
     private static final double DESCONTO = 0.25;
     private static final Integer PRAZO_DESCONTO = 7;
-    private LocalDate qtdDiasAteVencimento = LocalDate.now().plusDays(7);
 
     public ProdutoPerecivel(String descricao, double precoCusto, double margemLucro, LocalDate validade) {
+
         super(descricao, precoCusto, margemLucro);
+
+        if (validade == null) {
+            throw new IllegalArgumentException("data de validade não pode estar vazia");
+        }
+
+        if (validade.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("data de validade não pode ser menor que a data de hoje");
+        }
+
         this.validade = validade;
-        
     }
 
     public ProdutoPerecivel(String descricao, double precoCusto) {
@@ -21,20 +29,23 @@ public class ProdutoPerecivel extends Produto {
     @Override
     public double valorDeVenda() {
 
-        if(validade == null) {
-            throw new IllegalArgumentException("data de validade não pode estar vazia");
+        // checa se produto está vencido
+        if (validade.isBefore(LocalDate.now())) {
+            throw new IllegalStateException("Produto vencido.");
         }
 
-        if(validade.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("alimento vencido");
+        double valor = super.valorDeVenda();
+
+        // data limite para o desconto
+        LocalDate limite = LocalDate.now().plusDays(PRAZO_DESCONTO);
+
+        // se faltar 7 dias ou menos para vencer
+        if (validade.isBefore(limite) ||
+            validade.isEqual(limite)) {
+
+            valor = valor * (1 - DESCONTO);
         }
-        
-        if(qtdDiasAteVencimento <= 7) {
-            return precoCusto * (1 - DESCONTO);
-        } else {
-            return precoCusto * (1 + margemLucro);
-        }
-        
+
+        return valor;
     }
-    
 }

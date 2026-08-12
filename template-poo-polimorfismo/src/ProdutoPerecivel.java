@@ -29,7 +29,7 @@ public class ProdutoPerecivel extends Produto {
     @Override
     public double valorDeVenda() {
 
-        // checa se produto está vencido
+        // checa se produto esta vencido
         if (validade.isBefore(LocalDate.now())) {
             throw new IllegalStateException("Produto vencido.");
         }
@@ -40,12 +40,15 @@ public class ProdutoPerecivel extends Produto {
         LocalDate limite = LocalDate.now().plusDays(PRAZO_DESCONTO);
 
         // se faltar 7 dias ou menos para vencer
-        if (validade.isBefore(limite) ||
-            validade.isEqual(limite)) {
-
+        if (validade.isBefore(limite) || validade.isEqual(limite)) {
             valor = valor * (1 - DESCONTO);
         }
 
         return valor;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s: R$ %,.2f", descricao, valorDeVenda());
     }
 }
